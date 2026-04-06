@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta RH & Soluções</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --vinho: #5C1A2C;
+    --vinho-escuro: #3D0F1C;
+    --vinho-medio: #7A2540;
+    --dourado: #C9A97A;
+    --dourado-claro: #E8D5B0;
+    --creme: #F5EFE3;
+    --branco: #FDFAF5;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Raleway', sans-serif; background: var(--branco); color: var(--vinho-escuro); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 48px;
+    background: rgba(61,15,28,0.97);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo .circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--vinho); border: 1.5px solid var(--dourado);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--dourado-claro); letter-spacing: 0.03em; line-height: 1.2; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--dourado-claro); text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--dourado); }
+  .nav-cta { background: var(--dourado) !important; color: var(--vinho-escuro) !important; padding: 8px 20px !important; border-radius: 2px; font-weight: 700 !important; opacity: 1 !important; }
+  .nav-cta:hover { background: var(--dourado-claro) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--vinho-escuro) 0%, var(--vinho) 55%, var(--vinho-medio) 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 20% 80%, rgba(201,169,122,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,169,122,0.08) 0%, transparent 60%);
+  }
+  .hero-ring {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 580px; height: 580px; border-radius: 50%;
+    border: 1px solid rgba(201,169,122,0.07); pointer-events: none;
+  }
+  .hero-ring::before {
+    content: ''; position: absolute; inset: 50px; border-radius: 50%;
+    border: 1px solid rgba(201,169,122,0.05);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,169,122,0.12); border: 1px solid rgba(201,169,122,0.28);
+    color: var(--dourado); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 7px 18px; border-radius: 2px; margin-bottom: 36px;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--dourado); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.4rem); font-weight: 400;
+    color: var(--dourado-claro); line-height: 1.08; letter-spacing: 0.01em;
+    margin-bottom: 10px; animation: fadeUp 0.9s 0.15s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--dourado); }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 300;
+    color: rgba(232,213,176,0.65); margin-bottom: 28px; letter-spacing: 0.06em;
+    animation: fadeUp 0.9s 0.25s ease both;
+  }
+  .hero-desc {
+    font-size: 0.93rem; font-weight: 300; color: rgba(232,213,176,0.6);
+    max-width: 500px; margin: 0 auto 48px; line-height: 1.8;
+    animation: fadeUp 0.9s 0.35s ease both;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.9s 0.45s ease both; }
+  .btn-gold {
+    background: var(--dourado); color: var(--vinho-escuro);
+    padding: 15px 36px; border-radius: 2px; text-decoration: none;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s;
+  }
+  .btn-gold:hover { background: var(--dourado-claro); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,122,0.35); }
+  .btn-ghost {
+    border: 1px solid rgba(201,169,122,0.4); color: var(--dourado-claro);
+    padding: 15px 36px; border-radius: 2px; text-decoration: none;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--dourado); color: var(--dourado); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(201,169,122,0.35); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+    animation: fadeUp 1s 0.9s ease both;
+  }
+  .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, rgba(201,169,122,0.4), transparent); animation: pulse 2s infinite; }
+
+  /* SEÇÃO BASE */
+  section { padding: 96px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .sec-label {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--dourado); font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .sec-label::before { content: ''; width: 28px; height: 1px; background: var(--dourado); }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400;
+    color: var(--vinho); line-height: 1.14; margin-bottom: 18px;
+  }
+  .sec-title em { font-style: italic; color: var(--vinho-medio); }
+  .sec-text { font-size: 0.92rem; font-weight: 300; line-height: 1.82; color: #6B3A4A; max-width: 540px; }
+
+  /* SOBRE */
+  .sobre { background: var(--creme); }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .sobre-valores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
+  .val {
+    display: flex; align-items: flex-start; gap: 9px;
+    font-size: 0.83rem; font-weight: 400; color: #5A3340; line-height: 1.5;
+  }
+  .val::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--dourado); margin-top: 7px; flex-shrink: 0; }
+  .sobre-quote {
+    background: var(--vinho); border-radius: 4px; padding: 52px 44px;
+    color: var(--dourado-claro); position: relative; overflow: hidden;
+  }
+  .sobre-quote::after {
+    content: ''; position: absolute; top: -70px; right: -70px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(201,169,122,0.05);
+  }
+  .sobre-quote blockquote {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.55rem;
+    font-weight: 300; font-style: italic; line-height: 1.5;
+    color: var(--dourado-claro); margin-bottom: 20px;
+  }
+  .sobre-quote p { font-size: 0.82rem; font-weight: 300; line-height: 1.72; color: rgba(232,213,176,0.6); }
+  .q-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid rgba(201,169,122,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px; font-size: 1.3rem;
+  }
+
+  /* RH */
+  .rh { background: var(--branco); }
+  .cards-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 56px; }
+  .card {
+    border: 1px solid rgba(92,26,44,0.11); border-radius: 4px;
+    padding: 38px 30px; background: white; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--vinho), var(--dourado));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+  }
+  .card:hover { border-color: rgba(92,26,44,0.22); transform: translateY(-5px); box-shadow: 0 14px 40px rgba(92,26,44,0.1); }
+  .card:hover::after { transform: scaleX(1); }
+  .card-icon {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(92,26,44,0.07); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.25rem; margin-bottom: 18px;
+  }
+  .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; color: var(--vinho); margin-bottom: 10px; }
+  .card p { font-size: 0.81rem; font-weight: 300; line-height: 1.76; color: #6B4050; }
+
+  /* CONTABILIDADE */
+  .cont { background: var(--vinho-escuro); position: relative; overflow: hidden; }
+  .cont::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,122,0.06) 0%, transparent 70%);
+  }
+  .cont .sec-title { color: var(--dourado-claro); }
+  .cont .sec-text { color: rgba(232,213,176,0.58); }
+  .cont-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: center; }
+  .cont-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin-top: 36px; }
+  .cont-list li {
+    display: flex; align-items: center; gap: 14px;
+    color: var(--dourado-claro); font-size: 0.88rem; font-weight: 300;
+    padding: 13px 0; border-bottom: 1px solid rgba(201,169,122,0.09);
+  }
+  .cont-list li:last-child { border-bottom: none; }
+  .li-dot {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(201,169,122,0.1); border: 1px solid rgba(201,169,122,0.22);
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  }
+  .cont-cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cc {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(201,169,122,0.13);
+    border-radius: 4px; padding: 26px 22px; transition: all 0.3s;
+  }
+  .cc:hover { background: rgba(201,169,122,0.08); border-color: rgba(201,169,122,0.28); transform: translateY(-3px); }
+  .cc .num { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; color: var(--dourado); line-height: 1; margin-bottom: 7px; }
+  .cc h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; color: var(--dourado-claro); margin-bottom: 7px; text-transform: uppercase; }
+  .cc p { font-size: 0.76rem; font-weight: 300; line-height: 1.6; color: rgba(232,213,176,0.48); }
+
+  /* DIFERENCIAIS */
+  .diferenciais { background: var(--creme); text-align: center; }
+  .cards-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; margin-top: 52px; }
+  .dif-card {
+    background: white; border: 1px solid rgba(92,26,44,0.08);
+    border-radius: 4px; padding: 38px 22px; transition: all 0.3s;
+  }
+  .dif-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(92,26,44,0.1); }
+  .dif-icon { font-size: 2.1rem; display: block; margin-bottom: 14px; }
+  .dif-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; font-weight: 500; color: var(--vinho); margin-bottom: 10px; }
+  .dif-card p { font-size: 0.79rem; font-weight: 300; line-height: 1.72; color: #6B4050; }
+
+  /* CONTATO */
+  .contato { background: var(--vinho); text-align: center; position: relative; overflow: hidden; }
+  .contato::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 100%, rgba(201,169,122,0.08) 0%, transparent 70%);
+  }
+  .contato .sec-label { justify-content: center; }
+  .contato .sec-label::before { display: none; }
+  .contato .sec-title { color: var(--dourado-claro); }
+  .contato .sec-text { color: rgba(232,213,176,0.62); margin: 0 auto 44px; }
+  .info-row { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-bottom: 44px; position: relative; z-index: 2; }
+  .info-col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .info-ico { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(201,169,122,0.32); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; margin-bottom: 3px; }
+  .info-col .lbl { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dourado); }
+  .info-col .val2 { font-size: 0.9rem; font-weight: 300; color: var(--dourado-claro); }
+  .sep { width: 1px; height: 72px; background: rgba(201,169,122,0.18); align-self: center; }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: white; padding: 16px 40px; border-radius: 2px;
+    font-size: 0.83rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.25s; position: relative; z-index: 2;
+  }
+  .btn-wa:hover { background: #1EBE57; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+
+  /* FOOTER */
+  footer {
+    background: var(--vinho-escuro); padding: 28px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap;
+  }
+  footer .fl { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--dourado); letter-spacing: 0.04em; }
+  footer p { font-size: 0.72rem; font-weight: 300; color: rgba(201,169,122,0.38); letter-spacing: 0.05em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .sobre-grid, .cont-grid { grid-template-columns: 1fr; gap: 36px; }
+    .cards-3, .cards-4 { grid-template-columns: 1fr 1fr; }
+    .cont-cards2 { grid-template-columns: 1fr 1fr; }
+    .sep { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .cards-3, .cards-4, .cont-cards2 { grid-template-columns: 1fr; }
+    .sobre-valores { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="circle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="2.2" stroke="#C9A97A" stroke-width="1.3"/>
+        <circle cx="5" cy="7.5" r="1.6" stroke="#C9A97A" stroke-width="1"/>
+        <circle cx="19" cy="7.5" r="1.6" stroke="#C9A97A" stroke-width="1"/>
+        <circle cx="5" cy="16.5" r="1.6" stroke="#C9A97A" stroke-width="1"/>
+        <circle cx="19" cy="16.5" r="1.6" stroke="#C9A97A" stroke-width="1"/>
+        <line x1="10.2" y1="11" x2="6.5" y2="9" stroke="#C9A97A" stroke-width="0.9"/>
+        <line x1="13.8" y1="11" x2="17.5" y2="9" stroke="#C9A97A" stroke-width="0.9"/>
+        <line x1="10.2" y1="13" x2="6.5" y2="15" stroke="#C9A97A" stroke-width="0.9"/>
+        <line x1="13.8" y1="13" x2="17.5" y2="15" stroke="#C9A97A" stroke-width="0.9"/>
+      </svg>
+    </div>
+    <span>Conecta RH<br>&amp; Soluções</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#rh">RH</a></li>
+    <li><a href="#contabilidade">Contabilidade</a></li>
+    <li><a href="#contato" class="nav-cta">Falar Conosco</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-ring"></div>
+  <div class="hero-content">
+    <div class="hero-badge">RH Estratégico &amp; Contabilidade</div>
+    <h1>Conecta <em>Pessoas,</em><br>Impulsiona Negócios</h1>
+    <p class="hero-sub">Soluções que aproximam e transformam</p>
+    <p class="hero-desc">Cuidamos da gestão de pessoas e da saúde financeira do seu negócio com autenticidade, acolhimento e relações que duram.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5524981102858" class="btn-gold">💬 Falar no WhatsApp</a>
+      <a href="#sobre" class="btn-ghost">Conhecer Serviços</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Rolar</span></div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div>
+        <div class="sec-label">Quem Somos</div>
+        <h2 class="sec-title">Cuidamos de <em>gente.</em><br>Impulsionamos negócios.</h2>
+        <p class="sec-text">A Conecta RH &amp; Soluções nasceu da crença de que boas relações transformam empresas. Combinamos expertise em recursos humanos e contabilidade para oferecer soluções completas e personalizadas.</p>
+        <div class="sobre-valores">
+          <div class="val">Autenticidade em tudo</div>
+          <div class="val">Acolhimento e empatia</div>
+          <div class="val">Relações de longo prazo</div>
+          <div class="val">Compromisso com resultado</div>
+          <div class="val">Ética e transparência</div>
+          <div class="val">Soluções personalizadas</div>
+        </div>
+      </div>
+      <div>
+        <div class="sobre-quote">
+          <div class="q-icon">✦</div>
+          <blockquote>"RH Estratégico + Soluções que aproximam pessoas."</blockquote>
+          <p>Conectando profissionais, empresas e sonhos. Nossa missão é ser o elo que faz a diferença no seu crescimento — com cuidado, técnica e presença.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RH -->
+<section class="rh" id="rh">
+  <div class="container">
+    <div class="sec-label">Recursos Humanos</div>
+    <h2 class="sec-title">Gestão de <em>Pessoas</em><br>Completa e Estratégica</h2>
+    <div class="cards-3">
+      <div class="card"><div class="card-icon">👥</div><h3>Recrutamento &amp; Seleção</h3><p>Encontramos os talentos certos para sua empresa, com processo criterioso e alinhado à sua cultura organizacional.</p></div>
+      <div class="card"><div class="card-icon">📋</div><h3>Registro de Empregados</h3><p>Admissão, CTPS, contratos e toda a documentação trabalhista com segurança e sem complicação.</p></div>
+      <div class="card"><div class="card-icon">🏠</div><h3>Empregada Doméstica</h3><p>Regularize sua doméstica: eSocial, INSS, FGTS, cálculo de salário, imposto mensal e orientação completa.</p></div>
+      <div class="card"><div class="card-icon">💰</div><h3>Folha de Pagamento</h3><p>Processamento de folha, holerites e cálculo de todos os encargos trabalhistas com precisão.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>eSocial &amp; FGTS Digital</h3><p>Envio de eventos, declarações e gestão completa das obrigações digitais trabalhistas.</p></div>
+      <div class="card"><div class="card-icon">🤝</div><h3>Consultoria em RH</h3><p>Suporte estratégico para estruturar RH, políticas internas, cargos e planos de carreira.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTABILIDADE -->
+<section class="cont" id="contabilidade">
+  <div class="container" style="position:relative;z-index:2">
+    <div class="cont-grid">
+      <div>
+        <div class="sec-label">Contabilidade</div>
+        <h2 class="sec-title">Saúde Financeira<br>para o seu <em>Negócio</em></h2>
+        <p class="sec-text">Da abertura de empresa ao imposto de renda, cuidamos da contabilidade para você focar no que importa: crescer.</p>
+        <ul class="cont-list">
+          <li><span class="li-dot">🏢</span> Abertura e encerramento de empresas</li>
+          <li><span class="li-dot">📄</span> MEI — DAS e Declaração Anual (DASN-SIMEI)</li>
+          <li><span class="li-dot">💸</span> Imposto de Renda Pessoa Física e Jurídica</li>
+          <li><span class="li-dot">📑</span> Simples Nacional, Lucro Presumido e Real</li>
+          <li><span class="li-dot">🧾</span> Nota Fiscal e obrigações acessórias</li>
+          <li><span class="li-dot">📊</span> Balanço, DRE e relatórios gerenciais</li>
+        </ul>
+      </div>
+      <div class="cont-cards2">
+        <div class="cc"><div class="num">MEI</div><h4>Microempreendedor</h4><p>Regularize seu MEI, pague o DAS em dia e evite multas com a Receita Federal.</p></div>
+        <div class="cc"><div class="num">IR</div><h4>Imposto de Renda</h4><p>Declaração completa, restituição maximizada e prazo sempre cumprido.</p></div>
+        <div class="cc"><div class="num">PJ</div><h4>Pessoa Jurídica</h4><p>Contabilidade completa para empresas de todos os portes e segmentos.</p></div>
+        <div class="cc"><div class="num">+</div><h4>Consultoria</h4><p>Orientação estratégica para decisões financeiras, fiscais e societárias.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais" id="diferenciais">
+  <div class="container">
+    <div class="sec-label" style="justify-content:center"><span></span>Nossos Diferenciais</div>
+    <h2 class="sec-title" style="text-align:center">Por que escolher a <em>Conecta RH?</em></h2>
+    <div class="cards-4">
+      <div class="dif-card"><span class="dif-icon">✨</span><h3>Autenticidade</h3><p>Relações genuínas, sem formalidades desnecessárias. Cada cliente é tratado como único.</p></div>
+      <div class="dif-card"><span class="dif-icon">🤗</span><h3>Acolhimento</h3><p>Ambiente de confiança onde você tira todas as dúvidas sem julgamentos.</p></div>
+      <div class="dif-card"><span class="dif-icon">⚡</span><h3>Agilidade</h3><p>Processos ágeis e comunicação rápida para que seu negócio nunca pare.</p></div>
+      <div class="dif-card"><span class="dif-icon">🔒</span><h3>Segurança</h3><p>Conformidade legal garantida para que você esteja sempre em dia com a lei.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="container" style="position:relative;z-index:2">
+    <div class="sec-label">Entre em Contato</div>
+    <h2 class="sec-title" style="margin-bottom:16px">Vamos conversar sobre<br>o seu <em>negócio?</em></h2>
+    <p class="sec-text">Estamos prontos para atender você. Entre em contato pelo WhatsApp ou nos chame nos horários de atendimento.</p>
+    <div class="info-row">
+      <div class="info-col">
+        <div class="info-ico">📱</div>
+        <span class="lbl">WhatsApp</span>
+        <span class="val2">(24) 98110-2858</span>
+      </div>
+      <div class="sep"></div>
+      <div class="info-col">
+        <div class="info-ico">🕐</div>
+        <span class="lbl">Atendimento</span>
+        <span class="val2">Segunda a Sexta · 9h às 17h</span>
+      </div>
+      <div class="sep"></div>
+      <div class="info-col">
+        <div class="info-ico">📸</div>
+        <span class="lbl">Instagram</span>
+        <span class="val2">@conectarhpaty2025</span>
+      </div>
+    </div>
+    <a href="https://wa.me/5524981102858?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20conhecer%20os%20serviços%20da%20Conecta%20RH." class="btn-wa" target="_blank">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp Agora
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="fl">Conecta RH &amp; Soluções</span>
+  <p>© 2025 Conecta RH &amp; Soluções · Todos os direitos reservados</p>
+  <p>Segunda a Sexta · 9h–17h</p>
+</footer>
+
+</body>
+</html>
